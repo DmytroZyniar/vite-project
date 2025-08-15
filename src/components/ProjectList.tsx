@@ -1,0 +1,40 @@
+import React, { useState } from 'react';
+import { Project } from '../models';
+
+interface Props {
+  projects: Project[];
+  addProject: (name: string) => void;
+}
+
+const ProjectList: React.FC<Props> = ({ projects, addProject }) => {
+  const [name, setName] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    addProject(name.trim());
+    setName('');
+  };
+
+  return (
+    <div>
+      <h2>Проєкти</h2>
+      <ul>
+        {projects.map(p => (
+          <li key={p.id}>{p.name}</li>
+        ))}
+      </ul>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          placeholder="Назва проєкту"
+          value={name}
+          onChange={e => setName(e.target.value)}
+        />
+        <button type="submit">Додати проєкт</button>
+      </form>
+    </div>
+  );
+};
+
+export default ProjectList;
